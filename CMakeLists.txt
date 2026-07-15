@@ -45,3 +45,14 @@ target_link_libraries(_zaphod PRIVATE zaphod)
 
 # Install directive for scikit-build-core
 install(TARGETS _zaphod LIBRARY DESTINATION zaphod)
+
+nanobind_add_stub(
+  _zaphod_stub
+  MODULE _zaphod
+  OUTPUT _zaphod.pyi
+  PYTHON_PATH $<TARGET_FILE_DIR:zaphod>
+  DEPENDS _zaphod
+  MARKER_FILE py.typed
+)
+
+install(FILES ${CMAKE_BINARY_DIR}/py.typed ${CMAKE_BINARY_DIR}/_zaphod.pyi DESTINATION zaphod)

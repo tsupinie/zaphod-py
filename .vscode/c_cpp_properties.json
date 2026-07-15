@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "name": "spc166",
+            "compileCommands": [
+                "${workspaceFolder}/build/cp312-abi3-macosx_12_0_arm64/compile_commands.json"
+            ],
+            "intelliSenseMode": "linux-gcc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17"
+        }
+    ],
+    "version": 4
+}

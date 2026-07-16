@@ -128,7 +128,8 @@ NB_MODULE(_zaphod, m) {
         BIND_KEY_VARIABLE(level_1, float)
         BIND_KEY_VARIABLE(level_2_type, g2int)
         BIND_KEY_VARIABLE(level_2_type, const std::string&)
-        BIND_KEY_VARIABLE(level_2, float);
+        BIND_KEY_VARIABLE(level_2, float)
+        BIND_KEY_VARIABLE(agg_length, std::chrono::system_clock::duration);
 
     m.attr("__version__") = "0.1.0";
     m.attr("__version_tuple__") = std::make_tuple(0, 1, 0);

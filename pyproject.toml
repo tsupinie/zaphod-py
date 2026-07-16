@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Python bindings for the zaphod grib2 library"
 readme = "README.md"
 requires-python = ">=3.8"
+dependencies = [
+    "xarray>2024.10.0"
+]
 authors = [
     { name = "Tim Supinie", email = "tsupinie@gmail.com" },
 ]

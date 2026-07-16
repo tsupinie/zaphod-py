@@ -140,6 +140,7 @@ NB_MODULE(_zaphod, m) {
         .def("get_lonlats", &PyGrib2Field::get_lonlats);
 
     nb::class_<zaphod::Grib2Key>(m, "Grib2Key")
+        .def(nb::init<>())
         BIND_KEY_VARIABLE(discipline, g2int)
         .def_static("with_disc_cat_param", &zaphod::Grib2Key::with_disc_cat_param, nb::arg("discipline"), nb::arg("category"), nb::arg("param"))
         .def("and_disc_cat_param", &zaphod::Grib2Key::and_disc_cat_param, nb::arg("discipline"), nb::arg("category"), nb::arg("param"))

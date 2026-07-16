@@ -21,6 +21,17 @@ class Grib2Key:
     def get_g2key(self) -> _Grib2Key:
         key = _Grib2Key()
 
+        if ('discipline' in self._opts and type(self._opts['discipline']) == str and
+            'param_category' in self._opts and type(self._opts['param_category']) == str and
+            'param' in self._opts and type(self._opts['param']) == str):
+
+            # Get disc/cat/param
+            disc = self._opts.pop('discipline')
+            cat = self._opts.pop('param_category')
+            param = self._opts.pop('param')
+
+            key = key.with_disc_cat_param(disc, cat, param)
+
         for k, v in self._opts.items():
             func_name = f'and_{k}'
             if func_name not in dir(_Grib2Key):

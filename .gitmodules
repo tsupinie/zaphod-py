@@ -1,0 +1,3 @@
+[submodule "external/zaphod"]
+	path = external/zaphod
+	url = https://github.com/tsupinie/zaphod

@@ -35,8 +35,8 @@ find_package(Python 3.8
 # Import nanobind through CMake's find_package mechanism
 find_package(nanobind CONFIG REQUIRED)
 
-add_subdirectory(/Users/tsupinie/software/grib2spc /Users/tsupinie/software/grib2spc/build)
-include_directories(/Users/tsupinie/software/grib2spc/include)
+add_subdirectory(external/zaphod)
+include_directories(external/zaphod/include)
 
 # We are now ready to compile the actual extension module
 nanobind_add_module(_zaphod STABLE_ABI NB_STATIC src/_zaphod.cpp)

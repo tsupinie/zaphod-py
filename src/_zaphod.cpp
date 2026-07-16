@@ -84,7 +84,7 @@ class PyGrib2Field : public zaphod::Grib2Field {
         std::tie(lons, lats) = zaphod::Grib2Field::get_lonlats();
 
         for (size_t i = 0; i < ni; i++) {
-            for (size_t j = 0; j < nj; nj++) {
+            for (size_t j = 0; j < nj; j++) {
                 lons_ary(j, i) = lons[i + ni * j];
                 lats_ary(j, i) = lats[i + ni * j];
             }

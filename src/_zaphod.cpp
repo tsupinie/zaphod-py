@@ -19,17 +19,15 @@ using arr_out_1d_t = arr_out_nd_t<1>;
 using arr_out_2d_t = arr_out_nd_t<2>;
 
 template <size_t D>
-arr_out_nd_t<D> make_vector_view(const std::array<size_t, D>& sizes, std::vector<float>& vec){
+arr_out_nd_t<D> make_array(const std::array<size_t, D>& sizes) {
     size_t size = 1;
     for (size_t i = 0; i < D; i++) {
         size *= sizes[i];
     }
 
-    if (size != vec.size()) {
-        throw std::runtime_error("size mismatch");
-    }
-
-    return arr_out_nd_t<D>(vec.data(), D, sizes.data());
+    float *ary = new float[size];
+    nb::capsule owner(ary, [](void *p) noexcept { delete[] (float*)p; });
+    return arr_out_nd_t<D>(ary, D, sizes.data(), owner);
 }
 
 class PyGrib2Field : public zaphod::Grib2Field {
@@ -39,36 +37,62 @@ class PyGrib2Field : public zaphod::Grib2Field {
     arr_out_2d_t get_data() {
         size_t ni = this->get_ni();
         size_t nj = this->get_nj();
+        arr_out_2d_t data_ary = make_array<2>({nj, ni});
+
         std::vector<float> data = zaphod::Grib2Field::get_data();
 
-        return make_vector_view<2>({nj, ni}, data);
+        for (size_t i = 0; i < ni; i++) {
+            for (size_t j = 0; j < nj; j++) {
+                data_ary(j, i) = data[i + ni * j];
+            }
+        }
+
+        return data_ary;
     }
 
     arr_out_1d_t get_xs() const {
         size_t ni = this->get_ni();
+        arr_out_1d_t xs_ary = make_array<1>({ni});
+
         std::vector<float> xs = zaphod::Grib2Field::get_xs();
 
-        return make_vector_view<1>({ni}, xs);
+        for (size_t i = 0; i < ni; i++) {
+            xs_ary(i) = xs[i];
+        }
+
+        return xs_ary;
     }
 
     arr_out_1d_t get_ys() const {
         size_t nj = this->get_nj();
+        arr_out_1d_t ys_ary = make_array<1>({nj});
+
         std::vector<float> ys = zaphod::Grib2Field::get_ys();
 
-        return make_vector_view<1>({nj}, ys);
+        for (size_t j = 0; j < nj; j++) {
+            ys_ary(j) = ys[j];
+        }
+
+        return ys_ary;
     }
 
     std::tuple<arr_out_2d_t, arr_out_2d_t> get_lonlats() const {
         size_t ni = this->get_ni();
         size_t nj = this->get_nj();
+        arr_out_2d_t lons_ary = make_array<2>({nj, ni});
+        arr_out_2d_t lats_ary = make_array<2>({nj, ni});
 
         std::vector<float> lons, lats; 
         std::tie(lons, lats) = zaphod::Grib2Field::get_lonlats();
 
-        return std::make_tuple(
-            make_vector_view<2>({nj, ni}, lons),
-            make_vector_view<2>({nj, ni}, lats)
-        );
+        for (size_t i = 0; i < ni; i++) {
+            for (size_t j = 0; j < nj; j++) {
+                lons_ary(j, i) = lons[i + ni * j];
+                lats_ary(j, i) = lats[i + ni * j];
+            }
+        }
+
+        return std::make_tuple(lons_ary, lats_ary);
     }
 };
 

@@ -9,7 +9,8 @@ import xarray as xr
 
 from zaphod._zaphod import (Grib2Key as _Grib2Key, 
                             Grib2File as _Grib2File,
-                            Grib2Field as _Grib2Field)
+                            Grib2Field as _Grib2Field,
+                            ParameterNotInMessage)
 
 
 class Grib2Key:
@@ -48,6 +49,11 @@ def field_to_dataarray(field: _Grib2Field):
     ys = field.get_ys()
     data = field.get_data()
 
+    try:
+        level = field.get_level()
+    except ParameterNotInMessage:
+        level = field.get_layer().bottom
+
     init_dt = field.init_datetime()
     valid_dt = field.valid_datetime()
     fcst = field.fcst_time()
@@ -61,7 +67,8 @@ def field_to_dataarray(field: _Grib2Field):
         'valid_time': (t_coord, [np.datetime64(valid_dt)]),
         'fcst': (t_coord, [np.timedelta64(int(fcst.total_seconds()), 's')]),
         i_coord: xs, 
-        j_coord: ys, 
+        j_coord: ys,
+        level.coordinate.lower().replace(' ', '_'): level.level
     }
 
     if field.get_proj_type() != 'latlon':

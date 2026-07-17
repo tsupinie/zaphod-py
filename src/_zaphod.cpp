@@ -109,6 +109,8 @@ NB_MODULE(_zaphod, m) {
         .def("init_datetime", &PyGrib2Field::init_datetime)
         .def("fcst_time", &PyGrib2Field::fcst_time)
         .def("valid_datetime", &PyGrib2Field::valid_datetime)
+        .def("get_level", &PyGrib2Field::get_level)
+        .def("get_layer", &PyGrib2Field::get_layer)
         .def("get_proj_parameters", &PyGrib2Field::get_proj_parameters)
         .def("get_proj_type", &PyGrib2Field::get_proj_type)
         .def("get_xs", &PyGrib2Field::get_xs)
@@ -130,6 +132,16 @@ NB_MODULE(_zaphod, m) {
         BIND_KEY_VARIABLE(level_2_type, const std::string&)
         BIND_KEY_VARIABLE(level_2, float)
         BIND_KEY_VARIABLE(agg_length, std::chrono::system_clock::duration);
+
+    nb::class_<zaphod::Level>(m, "Level")
+        .def_ro("coordinate", &zaphod::Level::coordinate)
+        .def_ro("level", &zaphod::Level::level);
+
+    nb::class_<zaphod::Layer>(m, "Layer")
+        .def_ro("bottom", &zaphod::Layer::bottom)
+        .def_ro("top", &zaphod::Layer::top);
+
+    nb::exception<zaphod::ParameterNotInMessage>(m, "ParameterNotInMessage");
 
     m.attr("__version__") = "0.1.0";
     m.attr("__version_tuple__") = std::make_tuple(0, 1, 0);

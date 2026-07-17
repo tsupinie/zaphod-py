@@ -39,13 +39,7 @@ class PyGrib2Field : public zaphod::Grib2Field {
         size_t nj = this->get_nj();
         arr_out_2d_t data_ary = make_array<2>({nj, ni});
 
-        std::vector<float> data = zaphod::Grib2Field::get_data();
-
-        for (size_t i = 0; i < ni; i++) {
-            for (size_t j = 0; j < nj; j++) {
-                data_ary(j, i) = data[i + ni * j];
-            }
-        }
+        zaphod::Grib2Field::get_data(data_ary.data());
 
         return data_ary;
     }
@@ -54,11 +48,7 @@ class PyGrib2Field : public zaphod::Grib2Field {
         size_t ni = this->get_ni();
         arr_out_1d_t xs_ary = make_array<1>({ni});
 
-        std::vector<float> xs = zaphod::Grib2Field::get_xs();
-
-        for (size_t i = 0; i < ni; i++) {
-            xs_ary(i) = xs[i];
-        }
+        zaphod::Grib2Field::get_xs(xs_ary.data());
 
         return xs_ary;
     }
@@ -67,11 +57,7 @@ class PyGrib2Field : public zaphod::Grib2Field {
         size_t nj = this->get_nj();
         arr_out_1d_t ys_ary = make_array<1>({nj});
 
-        std::vector<float> ys = zaphod::Grib2Field::get_ys();
-
-        for (size_t j = 0; j < nj; j++) {
-            ys_ary(j) = ys[j];
-        }
+        zaphod::Grib2Field::get_ys(ys_ary.data());
 
         return ys_ary;
     }
@@ -82,15 +68,7 @@ class PyGrib2Field : public zaphod::Grib2Field {
         arr_out_2d_t lons_ary = make_array<2>({nj, ni});
         arr_out_2d_t lats_ary = make_array<2>({nj, ni});
 
-        std::vector<float> lons, lats; 
-        std::tie(lons, lats) = zaphod::Grib2Field::get_lonlats();
-
-        for (size_t i = 0; i < ni; i++) {
-            for (size_t j = 0; j < nj; j++) {
-                lons_ary(j, i) = lons[i + ni * j];
-                lats_ary(j, i) = lats[i + ni * j];
-            }
-        }
+        zaphod::Grib2Field::get_lonlats(lons_ary.data(), lats_ary.data());
 
         return std::make_tuple(lons_ary, lats_ary);
     }

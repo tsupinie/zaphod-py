@@ -23,12 +23,12 @@ class Grib2Key:
         key = _Grib2Key()
 
         if ('discipline' in self._opts and type(self._opts['discipline']) == str and
-            'param_category' in self._opts and type(self._opts['param_category']) == str and
+            'category' in self._opts and type(self._opts['category']) == str and
             'param' in self._opts and type(self._opts['param']) == str):
 
             # Get disc/cat/param
             disc = self._opts.pop('discipline')
-            cat = self._opts.pop('param_category')
+            cat = self._opts.pop('category')
             param = self._opts.pop('param')
 
             key = key.with_disc_cat_param(disc, cat, param)

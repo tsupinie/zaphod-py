@@ -107,6 +107,7 @@ NB_MODULE(_zaphod, m) {
 
     nb::class_<PyGrib2Field>(m, "Grib2Field")
         .def("get_data", &PyGrib2Field::get_data)
+        .def("get_data_units", &PyGrib2Field::get_data_units)
         .def("noaa_abbreviation", &PyGrib2Field::noaa_abbreviation)
         .def("init_datetime", &PyGrib2Field::init_datetime)
         .def("fcst_time", &PyGrib2Field::fcst_time)

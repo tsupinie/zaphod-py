@@ -76,6 +76,11 @@ def field_to_dataarray(field: _Grib2Field, coord_cache: dict[CoordCacheKey, dict
     j_coord = 'latitude' if field.get_proj_type() == 'latlon' else 'y'
     t_coord = 'valid_time'
 
+    attrs = {}
+    data_units = field.get_data_units()
+    if data_units != 'unknown':
+        attrs['units'] = data_units
+
     coords = {
         'init_time': np.datetime64(init_dt),
         'valid_time': (t_coord, [np.datetime64(valid_dt)]),

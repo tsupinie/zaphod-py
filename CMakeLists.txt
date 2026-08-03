@@ -35,12 +35,16 @@ find_package(Python 3.8
 # Import nanobind through CMake's find_package mechanism
 find_package(nanobind CONFIG REQUIRED)
 
+find_package(g2c)
+get_target_property(G2C_INCLUDE g2c::g2c INTERFACE_INCLUDE_DIRECTORIES)
+
 add_subdirectory(external/zaphod)
 include_directories(external/zaphod/include)
 
 # We are now ready to compile the actual extension module
 nanobind_add_module(_zaphod STABLE_ABI NB_STATIC src/_zaphod.cpp)
 
+target_include_directories(_zaphod PRIVATE ${G2C_INCLUDE})
 target_link_libraries(_zaphod PRIVATE zaphod)
 
 # Install directive for scikit-build-core

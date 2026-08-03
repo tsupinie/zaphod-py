@@ -127,6 +127,7 @@ NB_MODULE(_zaphod, m) {
         .def("and_disc_cat_param", &zaphod::Grib2Key::and_disc_cat_param, nb::arg("discipline"), nb::arg("category"), nb::arg("param"))
         .def_static("with_disc_cat", &zaphod::Grib2Key::with_disc_cat, nb::arg("discipline"), nb::arg("category"))
         .def("and_disc_cat", &zaphod::Grib2Key::and_disc_cat, nb::arg("discipline"), nb::arg("category"))
+        BIND_KEY_VARIABLE(abbrev, const std::string&)
         BIND_KEY_VARIABLE(pdt_number, g2int)
         BIND_KEY_VARIABLE(param_category, g2int)
         BIND_KEY_VARIABLE(param_number, g2int)

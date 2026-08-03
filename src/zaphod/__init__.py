@@ -34,6 +34,14 @@ class Grib2Key:
             param = self._opts.pop('param')
 
             key = key.with_disc_cat_param(disc, cat, param)
+        elif ('discipline' in self._opts and type(self._opts['discipline']) == str and
+            'category' in self._opts and type(self._opts['category']) == str):
+
+            # Get disc/cat/param
+            disc = self._opts.pop('discipline')
+            cat = self._opts.pop('category')
+
+            key = key.with_disc_cat(disc, cat, param)
 
         for k, v in self._opts.items():
             func_name = f'and_{k}'

@@ -111,7 +111,7 @@ def field_to_dataarray(field: _Grib2Field, coord_cache: dict[CoordCacheKey, dict
 
     coords.update(coords_)
 
-    return xr.DataArray(data[np.newaxis], dims=(t_coord, j_coord, i_coord), coords=coords,
+    return xr.DataArray(data[np.newaxis], dims=(t_coord, j_coord, i_coord), coords=coords, attrs=attrs,
                         name=field.noaa_abbreviation())
 
 

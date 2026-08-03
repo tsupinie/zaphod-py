@@ -41,7 +41,7 @@ class Grib2Key:
             disc = self._opts.pop('discipline')
             cat = self._opts.pop('category')
 
-            key = key.with_disc_cat(disc, cat, param)
+            key = key.with_disc_cat(disc, cat)
 
         for k, v in self._opts.items():
             func_name = f'and_{k}'

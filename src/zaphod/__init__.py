@@ -81,6 +81,9 @@ def field_to_dataarray(field: _Grib2Field, coord_cache: dict[CoordCacheKey, dict
     if data_units != 'unknown':
         attrs['units'] = data_units
 
+    attrs['projection'] = field.get_proj_type()
+    attrs.update(field.get_proj_parameters())
+
     coords = {
         'init_time': np.datetime64(init_dt),
         'valid_time': (t_coord, [np.datetime64(valid_dt)]),
